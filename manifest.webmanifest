@@ -1,0 +1,6 @@
+{
+ "name":"MEGA MINI WORLD","short_name":"Mini World","lang":"ru",
+ "start_url":"./","scope":"./","id":"./","display":"standalone",
+ "background_color":"#24adff","theme_color":"#24adff",
+ "icons":[{"src":"icon.png","sizes":"512x512","type":"image/png"}]
+}

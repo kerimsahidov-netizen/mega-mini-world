@@ -1,0 +1,65 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>MEGA MINI WORLD</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon.png">
+<link rel="icon" href="./icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mini World">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#24adff">
+<style>
+@font-face{font-family:N;src:url(Nunito.ttf);font-weight:200 1000}
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
+body{height:100dvh;margin:0;background:linear-gradient(#24adff,#87e6ff 33%,#ecffff 65%);font:900 17px N,sans-serif;color:#173562;overflow:hidden}
+canvas,#ui,#veil{position:fixed;inset:0}canvas{touch-action:none}
+#ui{pointer-events:none}button{pointer-events:auto;font:inherit;color:inherit;cursor:pointer;border:0;background:white;box-shadow:0 5px #b8dafa,0 9px 10px #14275744;border-radius:22px;padding:10px 18px;transition:transform .14s;touch-action:manipulation}
+button:hover{transform:translateY(-3px)}button:active{transform:translateY(3px) scale(.96)}
+header,nav,.row,.pill,.play,.round{display:flex;align-items:center;justify-content:center;gap:12px}
+header,nav{position:absolute;left:0;right:0}
+header{top:max(18px,env(safe-area-inset-top));padding:0 3%;justify-content:space-between}
+nav{bottom:max(4.4%,env(safe-area-inset-bottom));gap:clamp(10px,2vw,32px);align-items:end}
+.pill{border:3px solid white;padding:4px 14px 4px 5px;border-radius:40px;background:#183c73e6;color:white;gap:7px;box-shadow:0 4px #154a8838;font-size:19px}
+.round{padding:0;width:51px;height:51px;border-radius:50%}
+.face{border-radius:50%;background:#ffcb35;width:48px;height:48px;display:grid;place-items:center;font-size:31px}
+.profile{padding-right:21px;line-height:1.2;text-align:left}
+meter,progress{display:block;width:100%;height:10px;accent-color:#6deb45}
+svg{width:32px;height:32px;display:block;filter:drop-shadow(0 2px 0 #18325b24)}
+nav button{display:grid;justify-items:center;gap:4px;width:98px;padding:9px 0 6px;font-size:16px;border:3px solid white;background:linear-gradient(white,#e3f5ff)}
+nav svg{width:43px;height:43px}
+.play,.gold{background:linear-gradient(#fff47d,#ffce18 57%,#ffb008);box-shadow:0 6px #ec7711,0 10px 0 #983f21,0 14px 14px #35245a42;border:4px solid #fff9d6;color:#713308;font-weight:1000}
+.play{width:clamp(218px,21vw,322px);border-radius:34px;font-size:clamp(30px,3vw,45px);height:94px;align-self:center;gap:8px;letter-spacing:-1px}
+.play svg{width:1em;height:1em}
+.logo{position:absolute;left:50%;top:4.7%;transform:translateX(-50%) rotate(-4deg);font-size:min(5.1vw,8.4vh);line-height:.92;text-align:center;white-space:nowrap;color:white;font-weight:1000;letter-spacing:-.055em;paint-order:stroke fill;-webkit-text-stroke:.16em #183474;text-shadow:0 .09em #498bdf,0 .16em #183474,0 .2em .08em #11378468}
+.logo b{display:block;color:#ffdd27;font-size:1.26em;font-weight:1000;text-shadow:0 .077em #fc831c,0 .14em #183474,0 .2em .08em #11378468}
+.logo:after,.logo:before{content:'✦';position:absolute;font-size:.57em;color:gold;top:56%;right:-10%}.logo:before{left:-10%;right:auto;top:34%}
+#veil{background:#10265385;display:grid;place-items:center;padding:12px;backdrop-filter:blur(5px)}
+#veil:empty{display:none}
+article{border:5px solid white;box-shadow:0 9px #8cb9ed,0 20px 50px #10265370;background:linear-gradient(#fff,#e1f4ff);text-align:center;border-radius:32px;max-height:91dvh;width:min(460px,96vw);padding:18px 20px 29px;overflow:auto;position:relative}
+h2{font-size:27px;margin:6px 25px 16px;line-height:1.1}p{margin:14px 0;line-height:1.35}
+article button{margin:6px 4px;font-size:16px}article .gold{font-size:21px;padding:9px 25px}article .close{position:absolute;top:7px;right:8px;padding:0;width:34px;height:34px}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.list button{padding:10px 4px}.active{background:#2356c6;color:white}
+big{font-size:38px;display:block;color:#225bcb}small{display:block;color:#456289;margin:10px 0}
+#prompt,#count{position:absolute;top:18%;left:50%;transform:translateX(-50%);white-space:nowrap;color:white;text-shadow:0 2px 3px #18346e,0 0 6px #18346e;font-size:22px}
+#count{top:36%;font-size:68px}
+@media(max-width:850px){
+.logo{top:14%;font-size:min(10vw,7.6vh)}
+nav{gap:1.7vw}nav button{width:15vw;max-width:83px;font-size:clamp(10px,2.7vw,15px);border-radius:16px;padding:6px 0;gap:2px}
+nav svg{width:8vw;height:8vw;max-width:39px;max-height:39px}.play{width:29vw;height:clamp(62px,15vw,80px);font-size:5vw;border-radius:21px;gap:2px}
+header,.row{gap:6px}.pill{font-size:14px;padding:3px 8px 3px 3px;border-width:2px;gap:4px}.pill svg{width:23px;height:23px}.round,.face{width:37px;height:37px;font-size:23px}.round svg{width:25px;height:25px}#prompt{font-size:16px}
+}
+@media(max-height:540px){.logo{top:4%;font-size:7.3vh}header{top:8px}nav button{width:73px;font-size:12px;padding:2px}nav svg{width:29px;height:29px}.play{height:55px;width:165px;font-size:27px}nav{bottom:5%}#prompt{top:16%;font-size:15px}}
+@media(orientation:landscape){
+ header{padding-left:max(3%,env(safe-area-inset-left));padding-right:max(3%,env(safe-area-inset-right))}
+ nav{bottom:max(5%,env(safe-area-inset-bottom))}
+ #veil{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+}
+#veil{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}
+article,article.library{max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 32px)!important}
+input#findGame,select#category,select#island{font-size:16px}
+#arcBottom{bottom:max(7px,env(safe-area-inset-bottom))!important}
+</style>
+<body><div id="ui"></div><div id="veil"></div>
+<script src="three.min.js"></script><script src="scene.js"></script><script src="catalog.js"></script><script src="game.js"></script><script src="arcade.js"></script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(console.warn)</script></body></html>
+
+
